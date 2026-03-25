@@ -1,0 +1,151 @@
+{
+    "scopeName": "source.serpent",
+    "name": "Serpent",
+    "patterns": [
+        { "include": "#comment" },
+        { "include": "#modifier" },
+        { "include": "#when-block" },
+        { "include": "#detect-block" },
+        { "include": "#rep-def" },
+        { "include": "#lex" },
+        { "include": "#assign" },
+        { "include": "#capture" },
+        { "include": "#command" },
+        { "include": "#string" },
+        { "include": "#variable" },
+        { "include": "#target" },
+        { "include": "#scope" },
+        { "include": "#number" }
+    ],
+    "repository": {
+        "comment": {
+            "match": "#.*$",
+            "name": "comment.line.number-sign.serpent"
+        },
+        "modifier": {
+            "match": "^\\s*(\\^[!~]?)\\s+(\\w+)(.*)$",
+            "captures": {
+                "1": { "name": "keyword.operator.modifier.serpent" },
+                "2": { "name": "entity.name.function.serpent" },
+                "3": {
+                    "patterns": [
+                        { "include": "#string" },
+                        { "include": "#variable" },
+                        { "include": "#target" },
+                        { "include": "#number" },
+                        { "include": "#delay-value" },
+                        { "include": "#log-file" }
+                    ]
+                }
+            }
+        },
+        "when-block": {
+            "match": "^\\s*(\\^ when)\\s+([!=<>]+)\\s+(\\S+)",
+            "captures": {
+                "1": { "name": "keyword.control.when.serpent" },
+                "2": { "name": "keyword.operator.comparison.serpent" },
+                "3": { "name": "constant.other.serpent" }
+            }
+        },
+        "detect-block": {
+            "match": "^\\s*(detect)\\s+(\\S+)\\s+([!=<>]+)\\s+(\\S+)",
+            "captures": {
+                "1": { "name": "keyword.control.detect.serpent" },
+                "2": {
+                    "patterns": [{ "include": "#target" }]
+                },
+                "3": { "name": "keyword.operator.comparison.serpent" },
+                "4": { "name": "constant.other.serpent" }
+            }
+        },
+        "rep-def": {
+            "match": "^\\s*(rep)\\s+(\"[^\"]+\")\\s+(\\d+)(?:\\s+(\\S+))?",
+            "captures": {
+                "1": { "name": "keyword.control.loop.serpent" },
+                "2": { "name": "entity.name.function.serpent" },
+                "3": { "name": "constant.numeric.serpent" },
+                "4": {
+                    "patterns": [{ "include": "#target" }]
+                }
+            }
+        },
+        "lex": {
+            "match": "^\\s*(lex)\\s+(\"[^\"]+\")(.*)$",
+            "captures": {
+                "1": { "name": "keyword.control.import.serpent" },
+                "2": { "name": "string.quoted.double.serpent" },
+                "3": {
+                    "patterns": [
+                        { "include": "#number" },
+                        {
+                            "match": "~|every|>",
+                            "name": "keyword.operator.serpent"
+                        }
+                    ]
+                }
+            }
+        },
+        "assign": {
+            "match": "^\\s*(\\w+):\\s+(.+?)\\s+(fiw|fow|gow)\\s*$",
+            "captures": {
+                "1": { "name": "variable.other.readwrite.serpent" },
+                "2": {
+                    "patterns": [
+                        { "include": "#string" },
+                        { "include": "#number" },
+                        { "include": "#target" }
+                    ]
+                },
+                "3": { "name": "storage.modifier.scope.serpent" }
+            }
+        },
+        "capture": {
+            "match": "^\\s*(\\w+):\\s+(\\w+)(.*)\\s+(fiw|fow|gow)\\s*$",
+            "captures": {
+                "1": { "name": "variable.other.readwrite.serpent" },
+                "2": { "name": "entity.name.function.serpent" },
+                "3": {
+                    "patterns": [
+                        { "include": "#string" },
+                        { "include": "#target" }
+                    ]
+                },
+                "4": { "name": "storage.modifier.scope.serpent" }
+            }
+        },
+        "command": {
+            "match": "^\\s*(\\w+)\\s",
+            "captures": {
+                "1": { "name": "entity.name.function.serpent" }
+            }
+        },
+        "string": {
+            "match": "\"[^\"]*\"",
+            "name": "string.quoted.double.serpent"
+        },
+        "variable": {
+            "match": "=[a-zA-Z_]\\w*",
+            "name": "variable.other.readwrite.serpent"
+        },
+        "target": {
+            "match": "@[a-zA-Z_]\\w*",
+            "name": "variable.other.target.serpent"
+        },
+        "scope": {
+            "match": "\\b(fiw|fow|gow)\\b",
+            "name": "storage.modifier.scope.serpent"
+        },
+        "number": {
+            "match": "\\b\\d+\\b",
+            "name": "constant.numeric.serpent"
+        },
+        "delay-value": {
+            "match": "\\b\\d+[smh]\\b",
+            "name": "constant.numeric.delay.serpent"
+        },
+        "log-file": {
+            "match": "[\\w-]+\\.\\w+",
+            "name": "string.unquoted.filename.serpent"
+        }
+    }
+}

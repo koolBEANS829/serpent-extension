@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <rect x="1" y="1" width="14" height="14" fill="#9B4ECC"/>
+  <rect x="2" y="2" width="12" height="12" fill="#8740B5"/>
+  <rect x="3" y="3" width="10" height="10" fill="#9B4ECC"/>
+  <text x="8" y="12" font-family="monospace" font-size="10" font-weight="bold" fill="#FFF" text-anchor="middle">R</text>
+</svg>

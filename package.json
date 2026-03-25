@@ -1,0 +1,189 @@
+{
+    "name": "serpent-lang",
+    "displayName": "Serpent",
+    "description": "IDE for the Serpent automation language — syntax highlighting, file icons, and folder execution.",
+    "version": "0.2.0",
+    "publisher": "serpent-lang",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "activationEvents": [
+        "workspaceContains:**/*.impulse",
+        "workspaceContains:**/*.repeating",
+        "workspaceContains:**/*.chain"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "serpent",
+                "aliases": ["Serpent", "serpent"],
+                "extensions": [
+                    ".impulse",
+                    ".impulse.conditional",
+                    ".impulse.always",
+                    ".repeating",
+                    ".repeating.conditional",
+                    ".repeating.always",
+                    ".chain",
+                    ".chain.conditional",
+                    ".chain.always"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "serpent",
+                "scopeName": "source.serpent",
+                "path": "./syntaxes/serpent.tmLanguage.json"
+            }
+        ],
+        "iconThemes": [
+            {
+                "id": "serpent-icons",
+                "label": "Serpent File Icons",
+                "path": "./serpent-icons.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "serpent.runFolder",
+                "title": "Serpent: Run Folder",
+                "icon": "$(play)"
+            },
+            {
+                "command": "serpent.stop",
+                "title": "Serpent: Stop",
+                "icon": "$(debug-stop)"
+            },
+            {
+                "command": "serpent.newImpulse",
+                "title": "Serpent: New Impulse File"
+            },
+            {
+                "command": "serpent.newRepeating",
+                "title": "Serpent: New Repeating File"
+            },
+            {
+                "command": "serpent.newChain",
+                "title": "Serpent: New Chain File"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "serpent.runFolder",
+                    "group": "navigation"
+                }
+            ],
+            "explorer/context": [
+                {
+                    "command": "serpent.runFolder",
+                    "group": "navigation"
+                },
+                {
+                    "command": "serpent.newImpulse",
+                    "group": "serpent@1"
+                },
+                {
+                    "command": "serpent.newRepeating",
+                    "group": "serpent@2"
+                },
+                {
+                    "command": "serpent.newChain",
+                    "group": "serpent@3"
+                }
+            ]
+        },
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "serpent-sidebar",
+                    "title": "Serpent",
+                    "icon": "icons/impulse.svg"
+                }
+            ]
+        },
+        "views": {
+            "serpent-sidebar": [
+                {
+                    "type": "webview",
+                    "id": "serpent.chainView",
+                    "name": "Chain View"
+                }
+            ]
+        },
+        "configurationDefaults": {
+            "editor.tokenColorCustomizations": {
+                "textMateRules": [
+                    {
+                        "scope": "entity.name.function.serpent",
+                        "settings": { "foreground": "#55AAFF", "fontStyle": "bold" }
+                    },
+                    {
+                        "scope": "variable.other.target.serpent",
+                        "settings": { "foreground": "#E8820C", "fontStyle": "bold" }
+                    },
+                    {
+                        "scope": "keyword.operator.modifier.serpent",
+                        "settings": { "foreground": "#9B4ECC", "fontStyle": "bold" }
+                    },
+                    {
+                        "scope": ["keyword.control.when.serpent", "keyword.control.detect.serpent", "keyword.control.loop.serpent"],
+                        "settings": { "foreground": "#FF5555", "fontStyle": "bold" }
+                    },
+                    {
+                        "scope": "keyword.control.import.serpent",
+                        "settings": { "foreground": "#55FFDD" }
+                    },
+                    {
+                        "scope": "keyword.operator.comparison.serpent",
+                        "settings": { "foreground": "#FFAA00" }
+                    },
+                    {
+                        "scope": "string.quoted.double.serpent",
+                        "settings": { "foreground": "#4CAF50" }
+                    },
+                    {
+                        "scope": "variable.other.readwrite.serpent",
+                        "settings": { "foreground": "#FFD700" }
+                    },
+                    {
+                        "scope": "storage.modifier.scope.serpent",
+                        "settings": { "foreground": "#E8820C", "fontStyle": "italic" }
+                    },
+                    {
+                        "scope": "constant.numeric.serpent",
+                        "settings": { "foreground": "#FF8866" }
+                    },
+                    {
+                        "scope": "constant.numeric.delay.serpent",
+                        "settings": { "foreground": "#FF8866" }
+                    },
+                    {
+                        "scope": "string.unquoted.filename.serpent",
+                        "settings": { "foreground": "#888888", "fontStyle": "italic" }
+                    },
+                    {
+                        "scope": "comment.line.number-sign.serpent",
+                        "settings": { "foreground": "#666666", "fontStyle": "italic" }
+                    }
+                ]
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.85.0",
+        "@types/node": "^20.0.0",
+        "typescript": "^5.3.0"
+    }
+}

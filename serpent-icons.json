@@ -1,0 +1,21 @@
+{
+    "iconDefinitions": {
+        "impulse": { "iconPath": "./icons/impulse.svg" },
+        "impulse-conditional": { "iconPath": "./icons/impulse-conditional.svg" },
+        "repeating": { "iconPath": "./icons/repeating.svg" },
+        "repeating-conditional": { "iconPath": "./icons/repeating-conditional.svg" },
+        "chain": { "iconPath": "./icons/chain.svg" },
+        "chain-conditional": { "iconPath": "./icons/chain-conditional.svg" }
+    },
+    "fileExtensions": {
+        "impulse": "impulse",
+        "impulse.conditional": "impulse-conditional",
+        "impulse.always": "impulse",
+        "repeating": "repeating",
+        "repeating.conditional": "repeating-conditional",
+        "repeating.always": "repeating",
+        "chain": "chain",
+        "chain.conditional": "chain-conditional",
+        "chain.always": "chain"
+    }
+}
